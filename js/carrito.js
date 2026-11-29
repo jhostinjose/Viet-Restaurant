@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const API_URL = '[https://viet-restaurante.onrender.com](https://viet-restaurante.onrender.com)';
+        const API_URL = 'https://viet-restaurante.onrender.com';
         // Obtenemos la sesión de la mesa (o usamos 1 por defecto en tus pruebas)
         const idSesionMesa = parseInt(localStorage.getItem('idSesionMesa')) || 1;
 
