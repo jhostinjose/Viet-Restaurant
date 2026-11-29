@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Producto - Viet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="light-theme menu-layout">
+    
+    <!-- Imagen superior con botón de regreso -->
+    <header class="product-detail-header">
+        <button class="btn-back" onclick="window.location.href='carta.html'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v3.5"/></svg>
+        </button>
+    </header>
+
+    <main class="product-detail-screen">
+        <h1 class="title-fraunces" id="detail-title">Cargando...</h1>
+        <p class="subtitle" id="detail-desc"></p>
+
+        <!-- Aquí se inyectarán las opciones (proteínas, extras) -->
+        <div id="options-container"></div>
+    </main>
+
+    <!-- Barra inferior fija -->
+    <footer class="bottom-bar detail-bottom-bar">
+        <div class="counter-controls controls-large">
+            <button class="btn-icon" id="btn-minus">-</button>
+            <span class="counter-value" id="val-qty">1</span>
+            <button class="btn-icon" id="btn-plus">+</button>
+        </div>
+        <button class="btn-primary" id="btn-add-cart">Agregar - S/ 0.00</button>
+    </footer>
+
+    <script src="js/producto.js"></script>
+</body>
+</html>

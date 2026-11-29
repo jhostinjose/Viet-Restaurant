@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar Mesa - Viet</title>
+    <!-- Importamos la fuente Fraunces -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- Importamos los estilos -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="light-theme">
+    <main class="config-screen">
+        
+        <!-- Textos superiores -->
+        <header class="config-header">
+            <h1 class="title-fraunces">¿Cuántos son<br>en la mesa?</h1>
+            <p class="subtitle">Asi preparamos tu carrito<br>compartido</p>
+        </header>
+
+        <!-- Contenedor de las tarjetas -->
+        <section class="counters-container">
+            <!-- Tarjeta Adultos -->
+            <div class="counter-card">
+                <div class="counter-info">
+                    <span class="counter-title">Adultos</span>
+                    <span class="counter-desc">Mayor de 12 años</span>
+                </div>
+                <div class="counter-controls">
+                    <button class="btn-icon" id="btn-minus-adults">-</button>
+                    <span class="counter-value" id="val-adults">1</span>
+                    <button class="btn-icon" id="btn-plus-adults">+</button>
+                </div>
+            </div>
+
+            <!-- Tarjeta Niños -->
+            <div class="counter-card">
+                <div class="counter-info">
+                    <span class="counter-title">Niños</span>
+                    <span class="counter-desc">Menor de 12 años</span>
+                </div>
+                <div class="counter-controls">
+                    <button class="btn-icon" id="btn-minus-kids">-</button>
+                    <span class="counter-value" id="val-kids">0</span>
+                    <button class="btn-icon" id="btn-plus-kids">+</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra inferior fija -->
+        <footer class="bottom-bar">
+            <button class="btn-primary" onclick="guardarPersonas()">Continuar</button>
+        </footer>
+
+    </main>
+
+    <!-- Importamos la lógica -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos de pago - Viet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <!-- SDK Oficial de Mercado Pago v2 -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body class="light-theme menu-layout">
+
+    <!-- Cabecera oscura -->
+    <header class="menu-header">
+        <div class="table-info" id="pay-header-mesa" style="font-family: var(--font-fraunces, serif); font-size: 0.95rem; margin-bottom: 4px;">
+            Mesa 01 / tu parte
+        </div>
+        <h1 class="title-fraunces-white" style="font-size: 2rem; margin: 0;">Metodos de pago</h1>
+    </header>
+
+    <main class="payment-gateway-screen">
+        
+        <!-- Selector superior: Yape / Plin vs Tarjeta -->
+        <div class="method-segmented-control">
+            <button type="button" class="segment-btn active" id="tab-yape-plin" onclick="cambiarTabMetodo('billetera')">
+                Yape / Plin
+            </button>
+            <button type="button" class="segment-btn" id="tab-tarjeta" onclick="cambiarTabMetodo('tarjeta')">
+                Tarjeta
+            </button>
+        </div>
+
+        <!-- VISTA 1: YAPE / PLIN -->
+        <section id="vista-billetera" class="gateway-view">
+            <p class="gateway-total-label">Total a pagar</p>
+            <h2 class="gateway-total-amount" id="wallet-total-amount">S/ 0.00</h2>
+
+            <!-- Botones de selección Yape y Plin -->
+            <div class="wallet-badges-row">
+                <button type="button" class="wallet-pill yape-pill active" id="btn-select-yape" onclick="seleccionarBilletera('Yape')">
+                    <span class="wallet-dot yape-dot"></span>
+                    <span>Yape</span>
+                </button>
+                <button type="button" class="wallet-pill plin-pill" id="btn-select-plin" onclick="seleccionarBilletera('Plin')">
+                    <span class="wallet-dot plin-dot"></span>
+                    <span>Plin</span>
+                </button>
+            </div>
+
+            <!-- Contenedor del Código QR conectado a Mercado Pago Sandbox -->
+            <div class="qr-box-container" onclick="simularEscaneoSandbox()" title="Haz clic en el QR para simular el escaneo exitoso en modo pruebas">
+                <img id="qr-image" src="" alt="Código QR de pago" style="width: 175px; height: 175px; display: none; border-radius: 10px;">
+                <span id="qr-loading-text" style="font-size: 0.85rem; color: #9E9B95;">Generando QR de Mercado Pago...</span>
+            </div>
+
+            <p class="qr-helper-text">
+                Escanea este codigo desde tu app Yape o<br>Plin para pagar tu parte
+            </p>
+        </section>
+
+        <!-- VISTA 2: TARJETA (Conectada a Mercado Pago Core Methods) -->
+        <section id="vista-tarjeta" class="gateway-view" style="display: none;">
+            <form id="form-checkout-mp" class="card-form" onsubmit="event.preventDefault(); pagarConTarjetaMP();">
+                
+                <div class="form-group-mp">
+                    <label for="cardNumber">Numero de tarjeta</label>
+                    <input type="text" id="cardNumber" class="mp-input" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number" required>
+                </div>
+
+                <div class="form-row-mp">
+                    <div class="form-group-mp">
+                        <label for="cardExpiration">Vencimiento</label>
+                        <input type="text" id="cardExpiration" class="mp-input" placeholder="MM / AA" maxlength="7" autocomplete="cc-exp" required>
+                    </div>
+                    <div class="form-group-mp">
+                        <label for="securityCode">CVV</label>
+                        <input type="password" id="securityCode" class="mp-input" placeholder="***" maxlength="4" autocomplete="cc-csc" required>
+                    </div>
+                </div>
+
+                <div class="form-group-mp">
+                    <label for="cardholderName">Nombre del titular</label>
+                    <input type="text" id="cardholderName" class="mp-input" placeholder="Como aparece en la tarjeta" required>
+                </div>
+
+                <!-- Checkbox Guardar tarjeta -->
+                <label class="save-card-checkbox">
+                    <input type="checkbox" id="saveCardCheck" checked>
+                    <span class="custom-check-box"></span>
+                    <span class="save-card-text">Guardar tarjeta para mi proxima visita</span>
+                </label>
+
+                <p class="secure-payment-note">Pago cifrado y seguro</p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Barra inferior fija -->
+    <footer class="bill-bottom-footer">
+        <!-- Botón en modo Yape/Plin -->
+        <button type="button" class="btn-gateway-action" id="btn-action-billetera" onclick="simularEscaneoSandbox()">
+            Procesando ......
+        </button>
+
+        <!-- Botón en modo Tarjeta -->
+        <button type="button" class="btn-gateway-action" id="btn-action-tarjeta" style="display: none;" onclick="pagarConTarjetaMP()">
+            <span id="btn-card-text">Pagar - S/ 0.00</span>
+        </button>
+    </footer>
+
+    <script src="js/pago.js"></script>
+</body>
+</html>

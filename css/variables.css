@@ -1,0 +1,17 @@
+:root {
+    --bg-dark: #121E19; /* El fondo verde oscuro */
+    --text-white: #FFFFFF; /* Para los textos principales */
+    --accent-gold: #C59D5F; /* Para el texto VIET y el botón */
+    --font-main: 'Arial', sans-serif; /* Aquí luego pondrás la fuente real que uses */
+}
+
+:root {
+    --bg-light: #F2EFE7; /* El fondo beige claro */
+    --text-dark: #000000; /* Texto negro */
+    --text-gray: #B3B3B3; /* Texto gris de los subtítulos */
+    --card-border: #F3E4C3; /* Borde amarillento de las tarjetas */
+    --card-bg: #FFFFFF; /* Fondo blanco de tarjetas y footer */
+    
+    /* Nueva fuente */
+    --font-fraunces: 'Fraunces', serif;
+}

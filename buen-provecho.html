@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Buen provecho! - Viet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <main class="enjoy-screen">
+        
+        <!-- Logo Circular VIET -->
+        <div class="enjoy-logo-wrapper">
+            <img src="https://i.postimg.cc/VNrCMjM7/images.png" alt="Logo Viet" class="enjoy-logo">
+        </div>
+
+        <!-- Textos centrales -->
+        <div class="enjoy-text-container">
+            <h1 class="enjoy-title">¡Buen<br>provecho!</h1>
+            <p class="enjoy-subtitle" id="enjoy-mesa-text">
+                Tu pedido llego a la mesa 01.<br>Avisanos si quieres algo mas.
+            </p>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="enjoy-actions">
+            <!-- Regresa al menú manteniendo la sesión abierta para pedir más platos -->
+            <button class="btn-enjoy-gold" onclick="window.location.href='carta.html'">
+                Pedir algo mas
+            </button>
+            
+            <!-- Lleva a la pantalla de dividir/cerrar cuenta -->
+            <button class="btn-enjoy-dark" onclick="irACerrarCuenta()">
+                Ya terminamos, cerrar cuenta
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        // Función para ir al cierre de cuenta (cuenta.html)
+        function irACerrarCuenta() {
+            window.location.href = 'cuenta.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Viet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="light-theme menu-layout">
+    
+    <!-- Cabecera con botón de retroceso -->
+    <header class="menu-header" style="position: relative;">
+        <!-- Botón Volver -->
+        <button class="btn-back-white" onclick="window.location.href='carta.html'" aria-label="Volver a la carta">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>
+            </svg>
+        </button>
+        
+        <div class="table-info" id="cart-table-info">Mesa 01 - 04 personas</div>
+        <h1 class="title-fraunces-white" style="text-align: center;">Carrito de la mesa</h1>
+    </header>
+
+    <main class="cart-screen">
+        <!-- Lista de items del carrito -->
+        <div id="cart-items-container">
+            <!-- Se llenará con JavaScript -->
+        </div>
+
+        <hr class="cart-divider">
+
+        <!-- Resumen de pago -->
+        <div class="cart-summary">
+            <h3 class="summary-title">Resumen</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">S/ 0.00</span>
+            </div>
+            <div class="summary-row">
+                <span>Servicio (10%)</span>
+                <span id="cart-service">S/ 0.00</span>
+            </div>
+            
+            <hr class="cart-divider" style="margin: 10px 0;">
+            
+            <div class="summary-row total-row">
+                <span>Total a pagar</span>
+                <span id="cart-total">S/ 0.00</span>
+            </div>
+        </div>
+
+        <!-- Botón de confirmar -->
+        <div class="cart-footer">
+            <button class="btn-outline-primary" onclick="confirmarPedido()">Confirmar pedido</button>
+        </div>
+    </main>
+
+    <script src="js/carrito.js"></script>
+</body>
+</html>

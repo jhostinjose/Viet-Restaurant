@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento del pedido - Viet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="light-theme menu-layout">
+
+    <!-- Cabecera oscura -->
+    <header class="menu-header">
+        <div class="table-info" id="tracking-table-info">Mesa 01</div>
+        <h1 class="title-fraunces-white" style="font-size: 1.8rem; margin-bottom: 0;">Seguimiento del pedido</h1>
+    </header>
+
+    <main class="tracking-screen">
+        <!-- Píldora de estado y tiempo estimado -->
+        <div class="status-pill-container">
+            <div class="status-pill" id="status-pill">Calculando tiempo...</div>
+        </div>
+
+        <!-- Línea de tiempo (Timeline) -->
+        <div class="timeline-container">
+            <!-- Paso 1: Pedido recibido -->
+            <div class="timeline-step" id="step-recibido">
+                <div class="timeline-indicator">
+                    <div class="timeline-dot" id="dot-recibido"></div>
+                    <div class="timeline-line"></div>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Pedido recibido</h3>
+                    <p class="timeline-subtitle">Cocina confirmo tu orden</p>
+                </div>
+            </div>
+
+            <!-- Paso 2: En preparación -->
+            <div class="timeline-step" id="step-preparacion">
+                <div class="timeline-indicator">
+                    <div class="timeline-dot" id="dot-preparacion"></div>
+                    <div class="timeline-line"></div>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">En preparación</h3>
+                    <p class="timeline-subtitle" id="desc-platos">Tus platillos van en camino</p>
+                </div>
+            </div>
+
+            <!-- Paso 3: Listo en tu mesa -->
+            <div class="timeline-step" id="step-listo">
+                <div class="timeline-indicator">
+                    <div class="timeline-dot" id="dot-listo"></div>
+                </div>
+                <div class="timeline-content">
+                    <h3 class="timeline-title">Listo en tu mesa</h3>
+                    <p class="timeline-subtitle" id="desc-listo"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón inferior -->
+        <div class="tracking-footer">
+            <button class="btn-return-menu" onclick="window.location.href='carta.html'">Regresar a la carta</button>
+        </div>
+    </main>
+
+    <script src="js/seguimiento.js"></script>
+</body>
+</html>
