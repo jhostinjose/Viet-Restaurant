@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const API_URL = '[https://viet-restaurante.onrender.com](https://viet-restaurante.onrender.com)';
+    const API_URL = 'https://viet-restaurante.onrender.com';
 
     // =========================================================
     // MERCADO PAGO
