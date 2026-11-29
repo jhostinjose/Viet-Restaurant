@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    const API_URL = '[https://viet-restaurante.onrender.com](https://viet-restaurante.onrender.com)/api/menu'; 
-    
+    const API_URL = 'https://viet-restaurante.onrender.com/api/menu';
     const categoriesContainer = document.getElementById('categories-container');
     const productsContainer = document.getElementById('products-container');
     const searchInput = document.querySelector('.search-bar');
